@@ -127,6 +127,75 @@
       transform: scale(0.92);
     }
 
+    /* 対戦成績・連勝バー */
+    .stats-bar {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ffe082;
+      border-radius: 16px;
+      padding: 5px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+    }
+    .stats-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5d4037;
+      flex-wrap: wrap;
+    }
+    .stats-best {
+      color: #f57c00;
+      font-size: 0.76rem;
+    }
+    .stats-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .streak-badge {
+      background: linear-gradient(135deg, #ff7043, #d32f2f);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(211, 47, 47, 0.35);
+      display: none;
+      animation: streakPop 0.9s infinite alternate ease-in-out;
+    }
+    .streak-badge.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    @keyframes streakPop {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+    .stats-reset-btn {
+      background: transparent;
+      border: 1px solid #d7ccc8;
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      color: #8d6e63;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .stats-reset-btn:hover {
+      background: #efebe9;
+      color: #4e342e;
+    }
+
     /* 手番インジケータ */
     .status-card {
       background: #fff;
@@ -450,6 +519,28 @@
       transform: scale(0.85);
     }
 
+    /* 先手1手目ロック（バランス調整：大コマ使用制限） */
+    .player-tray .piece.locked-first-turn {
+      opacity: 0.48;
+      cursor: not-allowed !important;
+      filter: grayscale(0.45);
+    }
+    .lock-badge {
+      position: absolute;
+      bottom: -6px;
+      background: #4e342e;
+      color: #ffecb3;
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 7px;
+      border: 1.5px solid #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      z-index: 4;
+    }
+
     /* 重なっているコマの層表現 (バッジ) */
     .cell .stack-count {
       position: absolute;
@@ -586,8 +677,8 @@
     .modal-card {
       background: #fff;
       border-radius: 24px;
-      padding: 22px;
-      max-width: 440px;
+      padding: 18px 20px;
+      max-width: 420px;
       width: 100%;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3);
       position: relative;
@@ -595,39 +686,39 @@
       overflow-y: auto;
     }
     .modal-title {
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: #d84315;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .modal-intro {
       background: linear-gradient(135deg, #fff3e0, #ffecb3);
-      border-left: 5px solid #ff7043;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      line-height: 1.55;
+      border-left: 4px solid #ff7043;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
       color: #4e342e;
       font-weight: 700;
     }
     .rule-item {
       display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 6px;
       align-items: flex-start;
-      font-size: 0.85rem;
-      line-height: 1.48;
-      padding: 6px 8px;
-      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      padding: 5px 8px;
+      border-radius: 10px;
     }
     .rule-item.highlight {
       background: linear-gradient(135deg, #fff8e1, #ffe0b2);
       border: 2px solid #ff9800;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.18);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 8px rgba(255, 152, 0, 0.16);
     }
     .rule-item.highlight .rule-badge {
       background: #ef6c00;
@@ -701,6 +792,22 @@
       font-weight: 900;
       margin-bottom: 8px;
     }
+    .win-streak-badge {
+      display: none;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #ff9800, #e64a19);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(230, 74, 25, 0.35);
+      width: fit-content;
+    }
+    .win-streak-badge.show {
+      display: block;
+      animation: streakPop 0.7s infinite alternate ease-in-out;
+    }
     .win-banner-desc {
       font-size: 0.95rem;
       color: #5d4037;
@@ -753,6 +860,18 @@
     <!-- 音声切替 & ヘルプ -->
     <button class="icon-btn" id="sound-toggle" title="音声ON/OFF">🔊</button>
     <button class="icon-btn" id="help-btn" title="ルールを見る">❓</button>
+  </div>
+
+  <!-- 対戦成績・連勝バー -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="stats-summary">
+      <span id="stats-record">📊 戦績: 0勝 0敗 (勝率 0%)</span>
+      <span class="stats-best" id="stats-best">👑 最高 0連勝</span>
+    </div>
+    <div class="stats-right">
+      <span class="streak-badge" id="streak-badge">🔥 0連勝中！</span>
+      <button class="stats-reset-btn" id="stats-reset-btn" title="成績をリセット">🗑️ リセット</button>
+    </div>
   </div>
 
   <!-- ステータス（誰の手番か） -->
@@ -812,36 +931,30 @@
     <div class="modal-card">
       <div class="modal-title" id="modal-title">🎉 ようこそ！超三目並べへ</div>
       <div class="modal-intro" id="modal-intro">
-        基本的なルールは普通の<b>「三目並べ」</b>です！<br>
-        ただ、このゲームでは<b class="rule-emphasis">「小さいコマの上に大きいコマを被せられる」</b>のが最大の特徴です！
+        基本は普通の<b>「三目並べ」</b>！ただし、<b class="rule-emphasis">小さいコマに大きいコマを被せられる</b>のが特徴です！
       </div>
       <div class="rule-item">
-        <span class="rule-badge">🏆 勝利条件</span>
-        <div><b>縦・横・斜め</b>のいずれかに、自分の色のコマ（一番上に見えているコマ）を<b>3つ並べたら勝ち</b>です！</div>
+        <span class="rule-badge">🏆 勝利</span>
+        <div><b>縦・横・斜め</b>に、一番上に見える自分のコマを<b>3つ並べたら勝ち</b>！</div>
       </div>
       <div class="rule-item highlight">
-        <span class="rule-badge">★ 重要</span>
+        <span class="rule-badge">★ 被せる</span>
         <div>
-          <b class="rule-emphasis">小さいコマに「被せられる」！</b><br>
-          空いているマスだけでなく、<b>より小さいコマの上</b>なら自分・相手を問わず上から被せて乗っ取れます！<br>
-          <span style="font-size: 0.78rem; color: #6d4c41;">（例：相手の「小」や「中」の上に「大」を被せて奪える！）</span>
+          <b class="rule-emphasis">より小さいコマの上なら被せて奪える！</b><br>
+          <span style="font-size: 0.76rem; color: #6d4c41;">（例：相手の「小・中」に「大」を被せて上書きOK）</span>
         </div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">ルール1</span>
-        <div><b>コマの構成：</b> 各プレイヤーは<b>大・中・小のコマを2個ずつ</b>（計6個）持って勝負します。</div>
+        <span class="rule-badge">🔄 移動</span>
+        <div>盤上の自分のコマも動かせる！（<b>下の相手コマが揃うと自爆負け</b>なので注意）</div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">ルール2</span>
-        <div><b>盤上のコマの移動：</b> 手駒を置く代わりに、<b>すでに盤面にある自分のコマ</b>を別のマスへ動かすこともできます。</div>
+        <span class="rule-badge">⚖️ コマ</span>
+        <div>大・中・小 各2個。<b>先手1手目だけ「大」禁止</b>（小・中からスタート）。</div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">ルール3</span>
-        <div><b>自爆に注意！：</b> 盤上のコマを動かした時、下に隠れていた相手のコマが現れて相手の3つ並びが成立すると負けになります！</div>
-      </div>
-      <div class="rule-item">
-        <span class="rule-badge">操作</span>
-        <div><b>ドラッグ＆ドロップ：</b> 手駒や盤上のコマを<b>指やマウスでつかんで</b>、置きたいマスまで運んで離します！</div>
+        <span class="rule-badge">👆 操作</span>
+        <div>コマを<b>ドラッグ＆ドロップ</b>してマスへ運ぼう！</div>
       </div>
       <button class="modal-close" id="modal-close-btn">🚀 ゲームスタート！</button>
     </div>
@@ -851,6 +964,7 @@
   <div class="win-overlay" id="win-overlay">
     <div class="win-banner">
       <div class="win-banner-title" id="win-title">🎉 WIN!</div>
+      <div class="win-streak-badge" id="win-streak-badge">🔥 2連勝中！</div>
       <div class="win-banner-desc" id="win-desc">おめでとうございます！</div>
       <button class="action-btn" id="win-retry-btn">もう1回勝負！</button>
     </div>
@@ -937,6 +1051,105 @@
     }
     const sound = new SoundEngine();
 
+    // --- 対戦成績・連勝管理 ---
+    const STATS_STORAGE_KEY = 'super_tictactoe_stats_v1';
+    const Stats = {
+      wins: 0,
+      losses: 0,
+      currentStreak: 0,
+      bestStreak: 0,
+      pvpP1Wins: 0,
+      pvpP2Wins: 0,
+
+      load() {
+        try {
+          const raw = localStorage.getItem(STATS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            this.wins = Number(parsed.wins) || 0;
+            this.losses = Number(parsed.losses) || 0;
+            this.currentStreak = Number(parsed.currentStreak) || 0;
+            this.bestStreak = Number(parsed.bestStreak) || 0;
+          }
+        } catch (e) {}
+      },
+
+      save() {
+        try {
+          localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify({
+            wins: this.wins,
+            losses: this.losses,
+            currentStreak: this.currentStreak,
+            bestStreak: this.bestStreak
+          }));
+        } catch (e) {}
+      },
+
+      recordCpuResult(isWin) {
+        let isNewBest = false;
+        if (isWin) {
+          this.wins++;
+          this.currentStreak++;
+          if (this.currentStreak > this.bestStreak) {
+            this.bestStreak = this.currentStreak;
+            if (this.bestStreak >= 2) isNewBest = true;
+          }
+        } else {
+          this.losses++;
+          this.currentStreak = 0;
+        }
+        this.save();
+        renderStats();
+        return { currentStreak: this.currentStreak, bestStreak: this.bestStreak, isNewBest };
+      },
+
+      recordPvpResult(winner) {
+        if (winner === 1) this.pvpP1Wins++;
+        else if (winner === 2) this.pvpP2Wins++;
+        renderStats();
+      },
+
+      reset() {
+        if (Game.mode === 'cpu') {
+          this.wins = 0;
+          this.losses = 0;
+          this.currentStreak = 0;
+          this.bestStreak = 0;
+          this.save();
+        } else {
+          this.pvpP1Wins = 0;
+          this.pvpP2Wins = 0;
+        }
+        renderStats();
+      }
+    };
+
+    function renderStats() {
+      const recordEl = document.getElementById('stats-record');
+      const bestEl = document.getElementById('stats-best');
+      const streakEl = document.getElementById('streak-badge');
+      if (!recordEl || !bestEl || !streakEl) return;
+
+      if (Game.mode === 'cpu') {
+        const total = Stats.wins + Stats.losses;
+        const rate = total > 0 ? Math.round((Stats.wins / total) * 100) : 0;
+        recordEl.textContent = `📊 戦績: ${Stats.wins}勝 ${Stats.losses}敗 (勝率 ${rate}%)`;
+        bestEl.style.display = 'inline';
+        bestEl.textContent = `👑 最高 ${Stats.bestStreak}連勝`;
+
+        if (Stats.currentStreak >= 1) {
+          streakEl.textContent = `🔥 ${Stats.currentStreak}連勝中！`;
+          streakEl.classList.add('active');
+        } else {
+          streakEl.classList.remove('active');
+        }
+      } else {
+        recordEl.textContent = `⚔️ 対戦スコア: 先手 ${Stats.pvpP1Wins}勝 - 後手 ${Stats.pvpP2Wins}勝`;
+        bestEl.style.display = 'none';
+        streakEl.classList.remove('active');
+      }
+    }
+
     // --- ゲーム状態 ---
     const Game = {
       mode: 'cpu',        // 'cpu' or 'pvp'
@@ -944,6 +1157,7 @@
       turnOrder: 'first', // 'first', 'second', 'random'
       activePlayer: 1,    // 1: P1, 2: P2/CPU
       firstPlayer: 1,     // ゲーム開始時の先手 (1 or 2)
+      turnCount: 0,       // 経過手数（0が先手の初手）
       gameOver: false,
       
       // 盤面 3x3 各マスはコマオブジェクトの配列（スタック）
@@ -983,6 +1197,7 @@
         [ [], [], [] ]
       ];
       Game.selected = null;
+      Game.turnCount = 0;
       Game.gameOver = false;
       Game.isCpuThinking = false;
 
@@ -1017,6 +1232,7 @@
       document.getElementById('win-overlay').classList.remove('show');
       lastReachState = { p1: false, p2: false };
       render();
+      renderStats();
       updateCommentary();
 
       if (Game.mode === 'cpu' && Game.activePlayer === 2) {
@@ -1052,12 +1268,21 @@
     }
 
     function renderTrays() {
+      const isFirstMove = (Game.turnCount === 0);
+
       // P1 トレイ
       const p1Rack = document.getElementById('p1-rack');
       p1Rack.innerHTML = '';
       Game.p1Pieces.forEach(p => {
         const pieceEl = createPieceEl(p, false, true);
-        if (!p.used && Game.activePlayer === 1 && !Game.gameOver && !Game.isCpuThinking) {
+        const isLocked = isFirstMove && Game.activePlayer === 1 && p.size === 3 && !p.used;
+        if (isLocked) {
+          pieceEl.classList.add('locked-first-turn');
+          const lockBadge = document.createElement('span');
+          lockBadge.className = 'lock-badge';
+          lockBadge.textContent = '🔒2手目~';
+          pieceEl.appendChild(lockBadge);
+        } else if (!p.used && Game.activePlayer === 1 && !Game.gameOver && !Game.isCpuThinking) {
           setupPieceDrag(pieceEl, {
             from: 'tray',
             id: p.id,
@@ -1074,7 +1299,14 @@
       p2Rack.innerHTML = '';
       Game.p2Pieces.forEach(p => {
         const pieceEl = createPieceEl(p, false, true);
-        if (!p.used && Game.activePlayer === 2 && !Game.gameOver && !Game.isCpuThinking && Game.mode === 'pvp') {
+        const isLocked = isFirstMove && Game.activePlayer === 2 && p.size === 3 && !p.used;
+        if (isLocked) {
+          pieceEl.classList.add('locked-first-turn');
+          const lockBadge = document.createElement('span');
+          lockBadge.className = 'lock-badge';
+          lockBadge.textContent = '🔒2手目~';
+          pieceEl.appendChild(lockBadge);
+        } else if (!p.used && Game.activePlayer === 2 && !Game.gameOver && !Game.isCpuThinking && Game.mode === 'pvp') {
           setupPieceDrag(pieceEl, {
             from: 'tray',
             id: p.id,
@@ -1189,11 +1421,15 @@
 
       if (Game.activePlayer === 1) {
         badge.style.color = 'var(--p1-color)';
-        msg.textContent = 'あなたの番です！コマをドラッグしてマスへ運んでね';
+        msg.textContent = Game.turnCount === 0
+          ? 'あなたの番です！（1手目は小・中コマを置いてね）'
+          : 'あなたの番です！コマをドラッグしてマスへ運んでね';
       } else {
         badge.style.color = 'var(--p2-color)';
         if (Game.mode === 'pvp') {
-          msg.textContent = 'プレイヤー2の番です！コマをドラッグしてね';
+          msg.textContent = Game.turnCount === 0
+            ? 'プレイヤー2の番です！（1手目は小・中コマ）'
+            : 'プレイヤー2の番です！コマをドラッグしてね';
         }
       }
     }
@@ -1255,8 +1491,9 @@
 
     // プレイヤーが「あと1手で勝てる手（リーチ）」を検出
     function countWinningMoves(player) {
+      if (Game.turnCount === 0) return 0;
       const pieces = player === 1 ? Game.p1Pieces : Game.p2Pieces;
-      const moves = getAllLegalMoves(player, Game.board, pieces);
+      const moves = getAllLegalMoves(player, Game.board, pieces, false);
       const winTargets = new Set();
 
       for (const m of moves) {
@@ -1363,8 +1600,18 @@
         }
       }
 
-      if (totalPiecesOnBoard <= 1) {
-        setCommentary(`📣 試合開始！まずは中央や角を狙って布陣を整えよう！`);
+      if (totalPiecesOnBoard === 0) {
+        if (Game.mode === 'cpu' && Stats.currentStreak >= 2) {
+          setCommentary(`🔥 現在${Stats.currentStreak}連勝中！まずは小・中コマで試合開始だ！`);
+        } else {
+          setCommentary(`📣 試合開始！先手1手目は「小・中」コマからスタートしよう！`);
+        }
+      } else if (totalPiecesOnBoard === 1) {
+        if (Game.mode === 'cpu' && Stats.currentStreak >= 2) {
+          setCommentary(`🔥 ${Stats.currentStreak}連勝をかけて！後手の反撃が始まる！`);
+        } else {
+          setCommentary(`📣 試合開始！まずは中央や角を狙って布陣を整えよう！`);
+        }
       } else if (totalPiecesOnBoard <= 4) {
         setCommentary(`⚔️ 序盤戦！コマのサイズを見極めて被せる隙を伺え！`);
       } else {
@@ -1521,6 +1768,7 @@
         sound.playPlace();
       }
 
+      Game.turnCount++;
       Game.selected = null;
       render();
 
@@ -1578,8 +1826,19 @@
 
       const isVsCpu = Game.mode === 'cpu';
       const p2Name = isVsCpu ? (Game.difficulty === 'oni' ? '👹鬼CPU' : 'CPU') : 'プレイヤー2';
+      let streakResult = null;
+      if (isVsCpu) {
+        streakResult = Stats.recordCpuResult(winner === 1);
+      } else {
+        Stats.recordPvpResult(winner);
+      }
+
       if (winner === 1) {
-        setCommentary(`🎉 決着！${isVsCpu ? 'あなた' : 'プレイヤー1'}の見事な勝利！`);
+        if (streakResult && streakResult.currentStreak >= 2) {
+          setCommentary(`🔥 決着！${streakResult.currentStreak}連勝達成！！勢いが止まらない！`);
+        } else {
+          setCommentary(`🎉 決着！${isVsCpu ? 'あなた' : 'プレイヤー1'}の見事な勝利！`);
+        }
       } else {
         setCommentary(`💀 決着！${p2Name}に軍配が上がった…！`);
       }
@@ -1594,17 +1853,28 @@
 
       setTimeout(() => {
         const titleEl = document.getElementById('win-title');
+        const streakBadgeEl = document.getElementById('win-streak-badge');
         const descEl = document.getElementById('win-desc');
         const overlay = document.getElementById('win-overlay');
 
+        streakBadgeEl.classList.remove('show');
         if (winner === 1) {
-          titleEl.textContent = '🎉 あなたの勝ち！';
+          titleEl.textContent = isVsCpu ? '🎉 あなたの勝ち！' : '🎉 先手 (P1) の勝ち！';
           titleEl.style.color = 'var(--p1-color)';
+          if (streakResult && streakResult.currentStreak >= 2) {
+            streakBadgeEl.textContent = streakResult.isNewBest
+              ? `👑 自己ベスト更新！ 🔥 ${streakResult.currentStreak}連勝中！`
+              : `🔥 ${streakResult.currentStreak}連勝中！`;
+            streakBadgeEl.classList.add('show');
+          } else if (streakResult && streakResult.currentStreak === 1) {
+            streakBadgeEl.textContent = '✨ 勝利！（次勝てば連勝！）';
+            streakBadgeEl.classList.add('show');
+          }
           descEl.textContent = desc;
           sound.playWin();
           launchConfetti();
         } else {
-          titleEl.textContent = Game.mode === 'cpu' ? '💀 あなたの負け...' : '🎉 プレイヤー2の勝ち！';
+          titleEl.textContent = isVsCpu ? '💀 あなたの負け...' : '🎉 後手 (P2) の勝ち！';
           titleEl.style.color = 'var(--p2-color)';
           descEl.textContent = desc;
           sound.playLose();
@@ -1631,11 +1901,11 @@
     }
 
     // 全ての合法手を列挙
-    function getAllLegalMoves(player, boardState, piecesState) {
+    function getAllLegalMoves(player, boardState, piecesState, isFirstTurn = false) {
       const moves = [];
 
-      // 1. 手駒からの配置
-      piecesState.filter(p => !p.used).forEach(p => {
+      // 1. 手駒からの配置（先手1手目はサイズ3「大」を禁止）
+      piecesState.filter(p => !p.used && !(isFirstTurn && p.size === 3)).forEach(p => {
         for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 3; c++) {
             if (canDropOn(p.size, r, c, boardState)) {
@@ -1711,7 +1981,8 @@
         return;
       }
 
-      const legalMoves = getAllLegalMoves(2, Game.board, Game.p2Pieces);
+      const isFirstTurn = (Game.turnCount === 0);
+      const legalMoves = getAllLegalMoves(2, Game.board, Game.p2Pieces, isFirstTurn);
       if (legalMoves.length === 0) return;
 
       let chosenMove = null;
@@ -1757,7 +2028,7 @@
 
         // 2. 相手のリーチ阻止
         if (!chosenMove) {
-          const p1Moves = getAllLegalMoves(1, Game.board, Game.p1Pieces);
+          const p1Moves = getAllLegalMoves(1, Game.board, Game.p1Pieces, false);
           const p1WinMoves = p1Moves.filter(m => {
             const bClone = cloneBoard(Game.board);
             applySimMove(bClone, m);
@@ -1778,29 +2049,37 @@
         if (!chosenMove) {
           const centerMoves = pool.filter(m => m.targetR === 1 && m.targetC === 1);
           if (centerMoves.length > 0 && Math.random() < 0.6) {
-            chosenMove = centerMoves[0];
+            chosenMove = centerMoves[Math.floor(Math.random() * centerMoves.length)];
           } else {
             chosenMove = pool[Math.floor(Math.random() * pool.length)];
           }
         }
 
       } else if (Game.difficulty === 'oni') {
-        // 👹 鬼: ミニマックス + アルファベータ探索（深さ2〜3手）
-        chosenMove = findBestMoveOni(Game.board, Game.p2Pieces, Game.p1Pieces);
+        // 👹 鬼: ミニマックス探索＋手駒温存評価＋序盤多様化
+        chosenMove = findBestMoveOni(Game.board, Game.p2Pieces, Game.p1Pieces, isFirstTurn);
       }
 
       if (!chosenMove) chosenMove = legalMoves[0];
       executeMove(chosenMove, chosenMove.targetR, chosenMove.targetC);
     }
 
+    function applySimPieces(piecesState, move) {
+      if (move.from !== 'tray') return piecesState;
+      return piecesState.map(p => p.id === move.id ? { ...p, used: true } : p);
+    }
+
     // 鬼モードの評価関数と探索
-    function evaluateBoard(boardState) {
+    function evaluateBoard(boardState, p2Pieces = null, p1Pieces = null) {
       const { p1Win, p2Win } = checkWinner(boardState);
       if (p2Win && !p1Win) return 10000;
       if (p1Win && !p2Win) return -10000;
       if (p1Win && p2Win) return -9000; // 相手も揃うのは避けたい
 
       let score = 0;
+      let p2ReachLines = 0;
+      let p1ReachLines = 0;
+
       // ラインごとのリーチ評価
       const lines = [
         [[0,0], [0,1], [0,2]], [[1,0], [1,1], [1,2]], [[2,0], [2,1], [2,2]],
@@ -1822,53 +2101,85 @@
           }
         }
 
-        if (p2Count === 2 && p1Count === 0) score += 250; // CPUのリーチ
-        if (p1Count === 2 && p2Count === 0) score -= 400; // 相手のリーチ警戒
-        if (p2Count === 1 && p1Count === 0) score += 30;
-        if (p1Count === 1 && p2Count === 0) score -= 25;
-        score += (p2SizeSum - p1SizeSum) * 10;
+        if (p2Count === 2 && p1Count === 0) { score += 260; p2ReachLines++; }
+        if (p1Count === 2 && p2Count === 0) { score -= 450; p1ReachLines++; }
+        if (p2Count === 1 && p1Count === 0) score += 32;
+        if (p1Count === 1 && p2Count === 0) score -= 26;
+        score += (p2SizeSum - p1SizeSum) * 11;
       }
 
-      // 中央の価値
+      // ダブルリーチのボーナス・ペナルティ
+      if (p2ReachLines >= 2) score += 700;
+      if (p1ReachLines >= 2) score -= 1200;
+
+      // 中央の価値（過度な「中央＝大一択」を防ぐためライン評価の二重カウントを抑制）
       const center = getTopPiece(1, 1, boardState);
       if (center) {
-        score += (center.player === 2 ? 60 : -60) * (center.size);
+        score += center.player === 2 ? 15 : -15;
+      }
+
+      // 手駒の温存価値（大コマを温存して被せられる権利を評価）
+      const pieceValue = { 1: 4, 2: 18, 3: 48 };
+      if (p2Pieces) {
+        p2Pieces.forEach(p => {
+          if (!p.used) score += pieceValue[p.size];
+        });
+      }
+      if (p1Pieces) {
+        p1Pieces.forEach(p => {
+          if (!p.used) score -= pieceValue[p.size];
+        });
       }
 
       return score;
     }
 
-    function findBestMoveOni(boardState, p2Pieces, p1Pieces) {
-      const legalMoves = getAllLegalMoves(2, boardState, p2Pieces);
+    function findBestMoveOni(boardState, p2Pieces, p1Pieces, isFirstTurn = false) {
+      const legalMoves = getAllLegalMoves(2, boardState, p2Pieces, isFirstTurn);
       if (legalMoves.length === 0) return null;
 
-      let bestScore = -Infinity;
-      let bestMove = legalMoves[0];
+      const evaluatedMoves = [];
+      const seenKeys = new Set();
 
-      // 探索深さ: 手数節約とブラウザ負荷考慮で2手読み
+      // 探索深さ: 2手読み＋ダブルリーチ／手駒評価
       for (const move of legalMoves) {
+        // 同じサイズの手駒を同じマスに置く重複候補をスキップ（探索高速化＆選択確率の均等化）
+        const key = move.from === 'tray'
+          ? `tray-${move.size}-${move.targetR}-${move.targetC}`
+          : `board-${move.r}-${move.c}-${move.targetR}-${move.targetC}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+
         const bClone = cloneBoard(boardState);
         applySimMove(bClone, move);
 
         const res = checkWinner(bClone);
         if (res.p2Win && !res.p1Win) {
-          return move; // 即勝ち手
+          return move; // 即勝ち手があれば最優先
         }
         if (res.p1Win) {
-          continue; // 自爆手は即座に低スコア
+          // 自爆手は最低評価として一応記録（他に手がない場合のフォールバック）
+          evaluatedMoves.push({ move, score: -9500 });
+          continue;
         }
 
-        // 仮想的な相手手駒リスト更新
-        const nextP2Pieces = p2Pieces.map(p => p.id === move.id ? { ...p, used: true } : p);
+        const nextP2Pieces = applySimPieces(p2Pieces, move);
 
         // 相手のターンをシミュレーション（Minimax ミニマイズ）
         let minOpponentScore = Infinity;
-        const oppMoves = getAllLegalMoves(1, bClone, p1Pieces);
+        const oppMoves = getAllLegalMoves(1, bClone, p1Pieces, false);
+        const oppSeenKeys = new Set();
 
         if (oppMoves.length === 0) {
-          minOpponentScore = evaluateBoard(bClone);
+          minOpponentScore = evaluateBoard(bClone, nextP2Pieces, p1Pieces);
         } else {
           for (const oppMove of oppMoves) {
+            const oppKey = oppMove.from === 'tray'
+              ? `tray-${oppMove.size}-${oppMove.targetR}-${oppMove.targetC}`
+              : `board-${oppMove.r}-${oppMove.c}-${oppMove.targetR}-${oppMove.targetC}`;
+            if (oppSeenKeys.has(oppKey)) continue;
+            oppSeenKeys.add(oppKey);
+
             const bOppClone = cloneBoard(bClone);
             applySimMove(bOppClone, oppMove);
             const oppRes = checkWinner(bOppClone);
@@ -1876,7 +2187,8 @@
             if (oppRes.p1Win) {
               score = -10000;
             } else {
-              score = evaluateBoard(bOppClone);
+              const nextP1Pieces = applySimPieces(p1Pieces, oppMove);
+              score = evaluateBoard(bOppClone, nextP2Pieces, nextP1Pieces);
             }
             if (score < minOpponentScore) {
               minOpponentScore = score;
@@ -1884,13 +2196,43 @@
           }
         }
 
-        if (minOpponentScore > bestScore) {
-          bestScore = minOpponentScore;
-          bestMove = move;
-        }
+        evaluatedMoves.push({ move, score: minOpponentScore });
       }
 
-      return bestMove;
+      evaluatedMoves.sort((a, b) => b.score - a.score);
+      const bestScore = evaluatedMoves[0].score;
+
+      // 負け回避が困難な場合は最善手のみ
+      if (bestScore <= -5000) {
+        return evaluatedMoves[0].move;
+      }
+
+      // 序盤は「毎回中央に大」にならないよう有力な定跡候補から重み付きランダム選択
+      let topCandidates;
+      if (Game.turnCount <= 1) {
+        topCandidates = evaluatedMoves.filter(item => item.score >= bestScore - 90 && item.score > -500).slice(0, 6);
+      } else if (Game.turnCount === 2) {
+        topCandidates = evaluatedMoves.filter(item => item.score >= bestScore - 40 && item.score > -500);
+      } else {
+        topCandidates = evaluatedMoves.filter(item => item.score >= bestScore - 14);
+      }
+
+      if (topCandidates.length <= 1) {
+        return (topCandidates[0] || evaluatedMoves[0]).move;
+      }
+
+      // スコア差に応じた重み付きランダム（最善手に近いほど選ばれやすい）
+      const minCandScore = topCandidates[topCandidates.length - 1].score;
+      const weights = topCandidates.map(item => (item.score - minCandScore) + 10);
+      const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+      let r = Math.random() * totalWeight;
+      for (let i = 0; i < topCandidates.length; i++) {
+        r -= weights[i];
+        if (r <= 0) {
+          return topCandidates[i].move;
+        }
+      }
+      return topCandidates[0].move;
     }
 
     // --- 紙吹雪エフェクト ---
@@ -1995,6 +2337,16 @@
       document.getElementById('reset-btn').addEventListener('click', initGame);
       document.getElementById('win-retry-btn').addEventListener('click', initGame);
 
+      // 戦績リセット
+      document.getElementById('stats-reset-btn').addEventListener('click', () => {
+        const msg = Game.mode === 'cpu'
+          ? 'これまでのCPU対戦成績と連勝記録をリセットしますか？'
+          : 'ふたり対戦のスコアをリセットしますか？';
+        if (confirm(msg)) {
+          Stats.reset();
+        }
+      });
+
       // サウンドON/OFF
       const soundBtn = document.getElementById('sound-toggle');
       soundBtn.addEventListener('click', () => {
@@ -2008,7 +2360,7 @@
       const modalIntro = document.getElementById('modal-intro');
       const modalCloseBtn = document.getElementById('modal-close-btn');
       document.getElementById('help-btn').addEventListener('click', () => {
-        modalTitle.textContent = '🌟 あそびかた・ルール確認';
+        modalTitle.textContent = '🌟 ルール確認';
         modalIntro.style.display = 'none';
         modalCloseBtn.textContent = 'わかった！';
         helpModal.classList.add('open');
@@ -2019,6 +2371,7 @@
       });
 
       // 初回起動
+      Stats.load();
       initGame();
     });
   </script>
