@@ -601,13 +601,43 @@
       text-align: center;
       margin-bottom: 12px;
     }
+    .modal-intro {
+      background: linear-gradient(135deg, #fff3e0, #ffecb3);
+      border-left: 5px solid #ff7043;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #4e342e;
+      font-weight: 700;
+    }
     .rule-item {
       display: flex;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       align-items: flex-start;
       font-size: 0.85rem;
-      line-height: 1.45;
+      line-height: 1.48;
+      padding: 6px 8px;
+      border-radius: 12px;
+    }
+    .rule-item.highlight {
+      background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+      border: 2px solid #ff9800;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.18);
+    }
+    .rule-item.highlight .rule-badge {
+      background: #ef6c00;
+      color: #fff;
+    }
+    .rule-emphasis {
+      color: #d84315;
+      font-weight: 900;
+      text-decoration: underline wavy #ffb300;
+      text-underline-offset: 3px;
     }
     .rule-badge {
       background: #ffe0b2;
@@ -618,15 +648,22 @@
       flex-shrink: 0;
     }
     .modal-close {
-      margin-top: 14px;
+      margin-top: 10px;
       width: 100%;
-      background: #ff7043;
+      background: linear-gradient(135deg, #ff7043, #f4511e);
       color: #fff;
       border: none;
-      padding: 10px;
+      padding: 12px;
       border-radius: 14px;
-      font-weight: 800;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(244, 81, 30, 0.35);
+      transition: transform 0.1s;
+    }
+    .modal-close:active {
+      transform: scale(0.97);
     }
 
     /* 勝敗バナー */
@@ -770,35 +807,43 @@
     <button class="action-btn" id="reset-btn">🔄 もう一度遊ぶ</button>
   </div>
 
-  <!-- ルール説明モーダル -->
-  <div class="modal-overlay" id="help-modal">
+  <!-- ルール説明モーダル（初回アクセス時も自動で開く） -->
+  <div class="modal-overlay open" id="help-modal">
     <div class="modal-card">
-      <div class="modal-title">🌟 あそびかた</div>
-      <div class="rule-item">
-        <span class="rule-badge">1</span>
-        <div><b>操作方法：</b> 手駒や盤上のコマを<b>指やマウスでドラッグ</b>して、置きたいマスまで運んでドロップします！</div>
+      <div class="modal-title" id="modal-title">🎉 ようこそ！超三目並べへ</div>
+      <div class="modal-intro" id="modal-intro">
+        基本的なルールは普通の<b>「三目並べ」</b>です！<br>
+        ただ、このゲームでは<b class="rule-emphasis">「小さいコマの上に大きいコマを被せられる」</b>のが最大の特徴です！
       </div>
       <div class="rule-item">
-        <span class="rule-badge">2</span>
-        <div><b>コマの構成：</b> 各プレイヤーは大・中・小のコマを2個ずつ（計6個）持っています。</div>
+        <span class="rule-badge">🏆 勝利条件</span>
+        <div><b>縦・横・斜め</b>のいずれかに、自分の色のコマ（一番上に見えているコマ）を<b>3つ並べたら勝ち</b>です！</div>
+      </div>
+      <div class="rule-item highlight">
+        <span class="rule-badge">★ 重要</span>
+        <div>
+          <b class="rule-emphasis">小さいコマに「被せられる」！</b><br>
+          空いているマスだけでなく、<b>より小さいコマの上</b>なら自分・相手を問わず上から被せて乗っ取れます！<br>
+          <span style="font-size: 0.78rem; color: #6d4c41;">（例：相手の「小」や「中」の上に「大」を被せて奪える！）</span>
+        </div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">3</span>
-        <div><b>被せる：</b> 空いているマスだけでなく、<b>より小さいコマの上</b>なら自分・相手問わず被せて置けます！</div>
+        <span class="rule-badge">ルール1</span>
+        <div><b>コマの構成：</b> 各プレイヤーは<b>大・中・小のコマを2個ずつ</b>（計6個）持って勝負します。</div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">4</span>
-        <div><b>盤上のコマの移動：</b> 手駒を置く代わりに、<b>すでに盤面にある自分のコマ</b>をドラッグして別のマスへ動かすこともできます。</div>
+        <span class="rule-badge">ルール2</span>
+        <div><b>盤上のコマの移動：</b> 手駒を置く代わりに、<b>すでに盤面にある自分のコマ</b>を別のマスへ動かすこともできます。</div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">5</span>
+        <span class="rule-badge">ルール3</span>
         <div><b>自爆に注意！：</b> 盤上のコマを動かした時、下に隠れていた相手のコマが現れて相手の3つ並びが成立すると負けになります！</div>
       </div>
       <div class="rule-item">
-        <span class="rule-badge">6</span>
-        <div><b>勝利条件：</b> 縦・横・斜めのいずれかに、自分の色のコマを3つ並べた方の勝ちです！</div>
+        <span class="rule-badge">操作</span>
+        <div><b>ドラッグ＆ドロップ：</b> 手駒や盤上のコマを<b>指やマウスでつかんで</b>、置きたいマスまで運んで離します！</div>
       </div>
-      <button class="modal-close" id="modal-close-btn">わかった！</button>
+      <button class="modal-close" id="modal-close-btn">🚀 ゲームスタート！</button>
     </div>
   </div>
 
@@ -1959,8 +2004,16 @@
 
       // ルールモーダル
       const helpModal = document.getElementById('help-modal');
-      document.getElementById('help-btn').addEventListener('click', () => helpModal.classList.add('open'));
-      document.getElementById('modal-close-btn').addEventListener('click', () => helpModal.classList.remove('open'));
+      const modalTitle = document.getElementById('modal-title');
+      const modalIntro = document.getElementById('modal-intro');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      document.getElementById('help-btn').addEventListener('click', () => {
+        modalTitle.textContent = '🌟 あそびかた・ルール確認';
+        modalIntro.style.display = 'none';
+        modalCloseBtn.textContent = 'わかった！';
+        helpModal.classList.add('open');
+      });
+      modalCloseBtn.addEventListener('click', () => helpModal.classList.remove('open'));
       helpModal.addEventListener('click', (e) => {
         if (e.target === helpModal) helpModal.classList.remove('open');
       });
